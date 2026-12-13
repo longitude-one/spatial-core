@@ -3,8 +3,8 @@
 ## Project Structure & Module Organization
 
 `longitude-one/spatial-core` provides shared PHP primitives for LongitudeOne spatial libraries.
-PSR-4 maps `LongitudeOne\Core\` to `lib/`, which contains `Enum/`, `Exception/`, and `Diagnostic/`.
-Tests live in `tests/Unit/` and `tests/Contract/` under `LongitudeOne\Core\Tests\`.
+PSR-4 maps `LongitudeOne\SpatialCore\` to `lib/`, which contains `Enum/`, `Exception/`, and `Diagnostic/`.
+Tests live in `tests/Unit/` and `tests/Contract/` under `LongitudeOne\SpatialCore\Tests\`.
 Quality configurations and isolated tool dependencies live in `quality/`; CI lives in `.github/workflows/`.
 Consult `README.md` for public behavior and `CONTRIBUTING.md` for the full contribution checklist.
 
