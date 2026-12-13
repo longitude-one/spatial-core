@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace LongitudeOne\Core\Tests\Unit\Exception;
+namespace LongitudeOne\SpatialCore\Tests\Unit\Exception;
 
-use LongitudeOne\Core\Enum\AxisEnum;
-use LongitudeOne\Core\Exception\RangeException;
+use LongitudeOne\SpatialCore\Enum\AxisEnum;
+use LongitudeOne\SpatialCore\Exception\RangeException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

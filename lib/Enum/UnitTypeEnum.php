@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace LongitudeOne\Core\Enum;
+namespace LongitudeOne\SpatialCore\Enum;
 
 /**
  * Type of measurement unit used by a spatial reference system.

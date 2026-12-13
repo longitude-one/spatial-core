@@ -64,12 +64,12 @@
     },
     "autoload": {
         "psr-4": {
-            "LongitudeOne\\Core\\": "lib/"
+            "LongitudeOne\\SpatialCore\\": "lib/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "LongitudeOne\\Core\\Tests\\": "tests/"
+            "LongitudeOne\\SpatialCore\\Tests\\": "tests/"
         }
     }
 }

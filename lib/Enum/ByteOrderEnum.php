@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace LongitudeOne\Core\Enum;
+namespace LongitudeOne\SpatialCore\Enum;
 
 /**
  * Byte order used in a Well-Known Binary representation.
