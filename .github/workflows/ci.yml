@@ -20,11 +20,10 @@ jobs:
     outputs:
       code: ${{ steps.select.outputs.code }}
       markdown: ${{ steps.select.outputs.markdown }}
-      matrix: ${{ steps.select.outputs.matrix }}
     steps:
       - name: Inspect changed paths
         id: select
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         with:
           script: >
             const scheduled = context.eventName !== 'pull_request';
@@ -48,13 +47,6 @@ jobs:
 
             core.setOutput('markdown', String(markdown));
 
-            const stable = [{"php": "8.3", "coverage": true}, {"php": "8.4", "coverage": false}, {"php":
-            "8.5", "coverage": false}];
-
-            const experimental = [];
-
-            core.setOutput('matrix', JSON.stringify({include: scheduled ? [...stable, ...experimental] :
-            stable}));
   tests:
     name: ${{ matrix.php }}
     needs: changes
@@ -65,8 +57,9 @@ jobs:
       COMPOSER_NO_INTERACTION: '1'
       HAS_CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN != '' }}
     strategy:
-      fail-fast: ${{ github.event_name == 'pull_request' }}
-      matrix: ${{ fromJSON(needs.changes.outputs.matrix) }}
+      fail-fast: false
+      matrix:
+        php: ['8.4', '8.5', '8.6']
     steps:
       - uses: actions/checkout@v7
       - name: Prepare Composer cache
@@ -75,7 +68,7 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          coverage: ${{ matrix.coverage && 'pcov' || 'none' }}
+          coverage: ${{ matrix.php == '8.4' && 'pcov' || 'none' }}
           tools: composer:v2
           extensions: dom, mbstring
       - name: Cache Composer downloads
@@ -87,36 +80,40 @@ jobs:
             'quality/php-cs-fixer/composer.json', 'quality/php-stan/composer.json',
             'quality/php-mess-detector/composer.json', 'quality/php-code-sniffer/composer.json') }}
           restore-keys: ${{ runner.os }}-composer-${{ matrix.php }}-
-      - name: Validate Composer metadata
-        run: composer validate --strict
       - name: Resolve and install current dependencies
-        run: composer update --prefer-dist --no-interaction ${{ !matrix.coverage && '--ignore-platform-req=ext-pcov' || '' }}
+        run: composer update --prefer-dist --no-interaction
       - name: Run tests without coverage
-        if: ${{ !matrix.coverage }}
+        if: matrix.php != '8.4'
         run: composer test
       - name: Generate Clover coverage only
-        if: matrix.coverage
+        if: matrix.php == '8.4'
         run: composer coverage-ci
       - name: Check coverage threshold
-        if: matrix.coverage
+        if: matrix.php == '8.4'
         run: composer coverage-check
       - name: Update isolated PHP quality tools
+        if: matrix.php == '8.4'
         run: composer update-tools --no-interaction
-        if: matrix.coverage
+      - name: Validate Composer metadata
+        if: matrix.php == '8.4'
+        run: composer validate-dependencies
+      - name: Audit PHP dependencies
+        if: matrix.php == '8.4'
+        run: composer audit-dependencies
       - name: Check PHP formatting
+        if: matrix.php == '8.4'
         run: composer cs-check
-        if: matrix.coverage
       - name: Run PHPStan
+        if: matrix.php == '8.4'
         run: composer phpstan
-        if: matrix.coverage
       - name: Run PHPMD
+        if: matrix.php == '8.4'
         run: composer phpmd
-        if: matrix.coverage
       - name: Run PHP_CodeSniffer
+        if: matrix.php == '8.4'
         run: composer phpcs
-        if: matrix.coverage
       - name: Send Clover report to Codecov
-        if: matrix.coverage && env.HAS_CODECOV_TOKEN == 'true'
+        if: matrix.php == '8.4' && env.HAS_CODECOV_TOKEN == 'true'
         uses: codecov/codecov-action@v7.1.1
         with:
           token: ${{ secrets.CODECOV_TOKEN }}

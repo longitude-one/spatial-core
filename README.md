@@ -1,7 +1,7 @@
 # Spatial Core
 
 [![Release](https://img.shields.io/github/v/release/longitude-one/spatial-core?include_prereleases&sort=semver&label=release)](https://github.com/longitude-one/spatial-core/releases)
-[![PHP](https://img.shields.io/packagist/php-v/longitude-one/spatial-core?label=php)](https://packagist.org/packages/longitude-one/spatial-core)
+[![PHP 8.4+](https://img.shields.io/badge/php-8.4%2B-blue)](#support-policy)
 [![License](https://img.shields.io/packagist/l/longitude-one/spatial-core)](https://github.com/longitude-one/spatial-core/blob/main/LICENSE)
 [![CI](https://github.com/longitude-one/spatial-core/actions/workflows/ci.yml/badge.svg)](https://github.com/longitude-one/spatial-core/actions/workflows/ci.yml)
 [![Coverage](https://codecov.io/gh/longitude-one/spatial-core/branch/main/graph/badge.svg)](https://codecov.io/gh/longitude-one/spatial-core/tree/main)
@@ -50,7 +50,9 @@ Read the [official documentation](https://www.longitude-one.fr/spatial-core/v1/i
 
 ## Support policy
 
-This package supports PHP 8.3 and later. Its public API includes the enums documented below,
+Spatial Core 2.0 requires PHP 8.4 or later in the PHP 8 series and the `mbstring` extension.
+Use Spatial Core 1.x if your application still runs on PHP 8.3.
+The public API includes the enums documented below,
 `DiagnosticValueFormatter`, `ExceptionInterface`, and `RangeException`.
 
 ## Range exceptions

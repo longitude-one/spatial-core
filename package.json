@@ -5,14 +5,11 @@
     "lint:markdown": "markdownlint --config quality/.markdownlint.json \"**/*.md\" --ignore \"**/vendor/**\" --ignore \"**/node_modules/**\" --ignore \"build/**\""
   },
   "devDependencies": {
-    "markdownlint-cli": "^0.50.0"
+    "markdownlint-cli": "^0.50.1"
   },
   "overrides": {
     "katex": "^0.18.2",
     "smol-toml": "^1.9.1",
-    "js-yaml": "^5.5.0",
-    "markdownlint-cli": {
-      "minimatch": "11.0.8"
-    }
+    "js-yaml": "^5.5.0"
   }
 }

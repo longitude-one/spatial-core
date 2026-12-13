@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## Unreleased (2.0.0)
+
+### Breaking changes
+
+* Raise the minimum PHP version from 8.3 to 8.4. Applications running PHP 8.3 can continue to use Spatial Core 1.x.
+
 ## 1.4.0 (2026-11-19)
 
 ### ✨ New Features — 1.4.0

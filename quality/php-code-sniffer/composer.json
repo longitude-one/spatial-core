@@ -1,5 +1,9 @@
 {
+    "name": "longitude-one/spatial-core-phpcs",
+    "description": "Coding standard checks for Spatial Core.",
+    "license": "MIT",
     "require": {
-        "squizlabs/php_codesniffer": "^4.0"
+        "php": "^8.4",
+        "squizlabs/php_codesniffer": "^4.0.4"
     }
 }

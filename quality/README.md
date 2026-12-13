@@ -5,6 +5,8 @@ Run all commands from the repository root.
 
 ## Setup
 
+Use a maintained PHP 8.4 or PHP 8.5 release for the complete quality suite and Node.js 22 or later for Markdown linting.
+
 ```bash
 composer install
 composer update-tools

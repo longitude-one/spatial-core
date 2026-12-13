@@ -1,10 +1,14 @@
 {
+    "name": "longitude-one/spatial-core-phpstan",
+    "description": "Static analysis for Spatial Core.",
+    "license": "MIT",
     "require": {
-        "phpstan/phpstan": "^2.3.5",
-        "phpstan/extension-installer": "^1.4",
-        "phpstan/phpstan-deprecation-rules": "^2.0",
-        "phpstan/phpstan-phpunit": "^2.0",
-        "phpstan/phpstan-symfony": "^2.0"
+        "php": "^8.4",
+        "phpstan/phpstan": "^2.4.0",
+        "phpstan/extension-installer": "^1.4.4",
+        "phpstan/phpstan-deprecation-rules": "^2.0.7",
+        "phpstan/phpstan-phpunit": "^2.1.11",
+        "phpstan/phpstan-symfony": "^2.1.3"
     },
     "config": {
         "allow-plugins": {

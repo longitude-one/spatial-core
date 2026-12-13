@@ -5,6 +5,8 @@ Run all commands from the repository root.
 
 ## Setup
 
+Use PHP 8.4.1 or later with Composer. PHPUnit 13.5 sets the patch-level minimum for the test suite.
+
 ```bash
 composer install
 ```
@@ -34,6 +36,9 @@ composer coverage-check
 
 Reports are available in `build/coverage/`, including HTML in
 `build/coverage/html/index.html`.
+
+The CI matrix runs the complete test suite on PHP 8.4, 8.5 and 8.6.
+PHP 8.4 generates and checks Clover coverage with PCOV. PHP 8.5 and 8.6 run PHPUnit without coverage.
 
 ## Contributing
 
