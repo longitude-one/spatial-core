@@ -62,6 +62,16 @@ Resolve failures before submitting. In the pull request:
 Keep checks passing when updating the pull request.
 Contributions require successful CI checks and independent review before merge.
 
+## Continuous integration
+
+The CI workflow runs on pull requests targeting `main` or `dev`, on a weekly schedule, and on manual dispatch.
+Pull request paths determine whether CI runs PHP checks, Markdown lint, or both.
+All supported PHP versions run PHPUnit. PHP 8.4 also runs coverage, Composer validation and audits, and the PHP quality tools.
+The aggregate `CI` check requires all selected jobs to succeed.
+
+CI caches Composer and npm downloads. Each run resolves and installs dependencies from the current manifests.
+The separate Codecov workflow refreshes the coverage baseline on `main` after changes to PHP code, tests, or related configuration.
+
 ## Tests and coverage
 
 Run the test suite:

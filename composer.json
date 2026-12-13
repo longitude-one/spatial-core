@@ -12,13 +12,13 @@
     ],
     "license": "MIT",
     "require": {
-        "php": "^8.3",
+        "php": "^8.4",
         "ext-mbstring": "*"
     },
     "require-dev": {
         "ext-dom": "*",
-        "phpunit/phpunit": "^12.5.34",
-        "phpunit/phpcov": "^11.0"
+        "phpunit/phpunit": "^13.5.2",
+        "phpunit/phpcov": "^13.3.1"
     },
     "scripts": {
         "test": "@php vendor/bin/phpunit --no-coverage",
@@ -47,6 +47,13 @@
             "@composer update --working-dir=quality/php-mess-detector",
             "@composer update --working-dir=quality/php-code-sniffer"
         ],
+        "validate-dependencies": [
+            "@composer validate --strict",
+            "@composer validate --strict --working-dir=quality/php-cs-fixer",
+            "@composer validate --strict --working-dir=quality/php-stan",
+            "@composer validate --strict --working-dir=quality/php-mess-detector",
+            "@composer validate --strict --working-dir=quality/php-code-sniffer"
+        ],
         "audit-dependencies": [
             "@composer audit",
             "@composer audit --working-dir=quality/php-cs-fixer",
@@ -55,7 +62,7 @@
             "@composer audit --working-dir=quality/php-code-sniffer"
         ],
         "check": [
-            "@composer validate --strict",
+            "@validate-dependencies",
             "@audit-dependencies",
             "@coverage",
             "@coverage-check",

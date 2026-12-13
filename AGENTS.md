@@ -10,7 +10,8 @@ Consult `README.md` for public behavior and `CONTRIBUTING.md` for the full contr
 
 ## Build, Test, and Development Commands
 
-Use PHP 8.3+ with `mbstring` and Composer. This library has no application server or asset build.
+Use PHP 8.4.1+ with `mbstring` and Composer for development. The library runtime supports PHP 8.4.0+.
+This library has no application server or asset build.
 
 - `composer install`: install library development dependencies.
 - `composer update-tools`: update only the four isolated quality-tool environments; inspect resulting changes.
@@ -31,7 +32,7 @@ Match filenames to symbols, such as `GeometryTypeEnum.php`; preserve established
 
 ## Testing Guidelines
 
-Use PHPUnit 12.5 with `*Test.php` classes and descriptive `test...` methods.
+Use PHPUnit 13.5 with `*Test.php` classes and descriptive `test...` methods.
 Mirror source organization in unit tests; place public-contract checks in `tests/Contract/`.
 Run focused tests with `composer test -- --filter GeometryTypeEnumTest`.
 Cover boundary cases, exceptions, and regressions. When extending an enum, verify every method for the added cases.
