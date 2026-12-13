@@ -1,6 +1,9 @@
 {
+    "name": "longitude-one/spatial-core-php-cs-fixer",
+    "description": "PHP coding style checks for Spatial Core.",
+    "license": "MIT",
     "require": {
-        "php": "^8.3",
-        "friendsofphp/php-cs-fixer": "^3.95.30"
+        "php": "^8.4",
+        "friendsofphp/php-cs-fixer": "^3.95.33"
     }
 }

@@ -5,6 +5,8 @@ Run all commands from the repository root.
 
 ## Setup
 
+Use a maintained PHP 8.4 or PHP 8.5 release for the complete quality suite and Node.js 22 or later for Markdown linting.
+
 ```bash
 composer install
 composer update-tools
@@ -47,3 +49,6 @@ coverage, checks the coverage threshold, and runs all quality checks.
 Coverage requires PCOV.
 
 Resolve all failures before submitting your changes.
+
+The [PHP 8.4 migration audit](php-84-migration.md) records dependency versions,
+enum decisions and the checks assigned to each PHP version in CI.

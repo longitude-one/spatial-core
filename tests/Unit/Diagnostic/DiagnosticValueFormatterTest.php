@@ -11,9 +11,9 @@
 
 declare(strict_types=1);
 
-namespace LongitudeOne\Core\Tests\Unit\Diagnostic;
+namespace LongitudeOne\SpatialCore\Tests\Unit\Diagnostic;
 
-use LongitudeOne\Core\Diagnostic\DiagnosticValueFormatter;
+use LongitudeOne\SpatialCore\Diagnostic\DiagnosticValueFormatter;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

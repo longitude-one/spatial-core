@@ -1,10 +1,10 @@
 <?xml version="1.0"?>
-<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
-  xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/12.5/phpunit.xsd" 
-  executionOrder="depends,defects" 
-  displayDetailsOnTestsThatTriggerDeprecations="true" 
-  displayDetailsOnTestsThatTriggerWarnings="true" 
-  displayDetailsOnTestsThatTriggerErrors="true" 
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+  executionOrder="defects"
+  displayDetailsOnTestsThatTriggerDeprecations="true"
+  displayDetailsOnTestsThatTriggerWarnings="true"
+  displayDetailsOnTestsThatTriggerErrors="true"
   cacheDirectory=".phpunit.cache">
   <testsuites>
     <testsuite name="default">
@@ -13,10 +13,10 @@
   </testsuites>
   <source>
     <include>
-      <directory suffix=".php">lib</directory>
+      <directory>lib</directory>
     </include>
   </source>
-  <coverage includeUncoveredFiles="true">
+  <coverage>
     <report>
       <clover outputFile="build/coverage/clover.xml"/>
       <html outputDirectory="build/coverage/html"/>

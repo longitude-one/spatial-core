@@ -11,9 +11,9 @@
 
 declare(strict_types=1);
 
-namespace LongitudeOne\Core\Tests\Unit\Enum;
+namespace LongitudeOne\SpatialCore\Tests\Unit\Enum;
 
-use LongitudeOne\Core\Enum\CoordinateReferenceSystemKindEnum;
+use LongitudeOne\SpatialCore\Enum\CoordinateReferenceSystemKindEnum;
 use PHPUnit\Framework\TestCase;
 
 /**

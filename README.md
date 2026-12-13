@@ -1,7 +1,7 @@
 # Spatial Core
 
 [![Release](https://img.shields.io/github/v/release/longitude-one/spatial-core?include_prereleases&sort=semver&label=release)](https://github.com/longitude-one/spatial-core/releases)
-[![PHP](https://img.shields.io/packagist/php-v/longitude-one/spatial-core?label=php)](https://packagist.org/packages/longitude-one/spatial-core)
+[![PHP 8.4+](https://img.shields.io/badge/php-8.4%2B-blue)](#support-policy)
 [![License](https://img.shields.io/packagist/l/longitude-one/spatial-core)](https://github.com/longitude-one/spatial-core/blob/main/LICENSE)
 [![CI](https://github.com/longitude-one/spatial-core/actions/workflows/ci.yml/badge.svg)](https://github.com/longitude-one/spatial-core/actions/workflows/ci.yml)
 [![Coverage](https://codecov.io/gh/longitude-one/spatial-core/branch/main/graph/badge.svg)](https://codecov.io/gh/longitude-one/spatial-core/tree/main)
@@ -20,6 +20,8 @@ composer require longitude-one/spatial-core:^1.4.0
 
 ## Usage
 
+The examples below use `LongitudeOne\SpatialCore`, which is available starting with the next major release after 1.x.
+
 ### Geographic axes
 
 `AxisEnum` describes the two axes of a geographic coordinate:
@@ -30,7 +32,7 @@ composer require longitude-one/spatial-core:^1.4.0
 | Longitude | `lon` | East (`E`)         | West (`W`)         | -180 to 180 degrees |
 
 ```php
-use LongitudeOne\Core\Enum\AxisEnum;
+use LongitudeOne\SpatialCore\Enum\AxisEnum;
 
 $latitude = AxisEnum::LATITUDE;
 
@@ -48,7 +50,9 @@ Read the [official documentation](https://www.longitude-one.fr/spatial-core/v1/i
 
 ## Support policy
 
-This package supports PHP 8.3 and later. Its public API includes the enums documented below,
+Spatial Core 2.0 requires PHP 8.4 or later in the PHP 8 series and the `mbstring` extension.
+Use Spatial Core 1.x if your application still runs on PHP 8.3.
+The public API includes the enums documented below,
 `DiagnosticValueFormatter`, `ExceptionInterface`, and `RangeException`.
 
 ## Range exceptions
@@ -57,9 +61,9 @@ This package supports PHP 8.3 and later. Its public API includes the enums docum
 allowing callers to handle library failures through one common type.
 
 ```php
-use LongitudeOne\Core\Enum\AxisEnum;
-use LongitudeOne\Core\Exception\ExceptionInterface;
-use LongitudeOne\Core\Exception\RangeException;
+use LongitudeOne\SpatialCore\Enum\AxisEnum;
+use LongitudeOne\SpatialCore\Exception\ExceptionInterface;
+use LongitudeOne\SpatialCore\Exception\RangeException;
 
 $axis = AxisEnum::LATITUDE;
 $value = 91;
@@ -82,7 +86,7 @@ axis's abbreviation, cardinal directions, and allowed range, so validation and e
 same convention everywhere.
 
 ```php
-use LongitudeOne\Core\Enum\AxisEnum;
+use LongitudeOne\SpatialCore\Enum\AxisEnum;
 
 $axis = AxisEnum::LONGITUDE;
 
@@ -99,7 +103,7 @@ such as `XYZM` without scattering special cases; `M` is an arbitrary measure, co
 linear referencing, not inherently time.
 
 ```php
-use LongitudeOne\Core\Enum\CoordinateDimensionEnum;
+use LongitudeOne\SpatialCore\Enum\CoordinateDimensionEnum;
 
 $layout = CoordinateDimensionEnum::XYZM;
 
@@ -115,7 +119,7 @@ assert('ZM' === $layout->wktModifier());
 prevents a value in degrees or radians from being treated as a distance in metres.
 
 ```php
-use LongitudeOne\Core\Enum\UnitTypeEnum;
+use LongitudeOne\SpatialCore\Enum\UnitTypeEnum;
 
 $unitType = UnitTypeEnum::ANGULAR;
 
@@ -129,7 +133,7 @@ projected, or geocentric. Unlike `SpatialModelEnum`, it classifies the actual re
 than the model selected for spatial calculations.
 
 ```php
-use LongitudeOne\Core\Enum\CoordinateReferenceSystemKindEnum;
+use LongitudeOne\SpatialCore\Enum\CoordinateReferenceSystemKindEnum;
 
 $kind = CoordinateReferenceSystemKindEnum::PROJECTED;
 
@@ -145,7 +149,7 @@ measures: an `XYZM` point remains topologically zero-dimensional, while an `XY` 
 one-dimensional.
 
 ```php
-use LongitudeOne\Core\Enum\TopologicalDimensionEnum;
+use LongitudeOne\SpatialCore\Enum\TopologicalDimensionEnum;
 
 $dimension = TopologicalDimensionEnum::SURFACE;
 
@@ -171,8 +175,8 @@ These additions follow ISO/IEC DIS 13249-3, fifth-edition ballot text N2593 date
 clauses 4.2.7–4.2.12, 4.2.20, 4.2.22, 7.4.1–7.9.1, 8.7.1, and 9.2.1. Enum membership does not imply concrete geometry classes or support for encoding or decoding these types.
 
 ```php
-use LongitudeOne\Core\Enum\GeometryTypeEnum;
-use LongitudeOne\Core\Enum\TopologicalDimensionEnum;
+use LongitudeOne\SpatialCore\Enum\GeometryTypeEnum;
+use LongitudeOne\SpatialCore\Enum\TopologicalDimensionEnum;
 
 $type = GeometryTypeEnum::MULTIPOLYGON;
 
@@ -197,8 +201,8 @@ Their string backing values remain unchanged.
 The `wkbCode()` methods are instance methods; `tryFromWkbCode()` methods are static.
 
 ```php
-use LongitudeOne\Core\Enum\CoordinateDimensionEnum;
-use LongitudeOne\Core\Enum\GeometryTypeEnum;
+use LongitudeOne\SpatialCore\Enum\CoordinateDimensionEnum;
+use LongitudeOne\SpatialCore\Enum\GeometryTypeEnum;
 
 $baseCode = GeometryTypeEnum::POINT->wkbCode();
 $offset = CoordinateDimensionEnum::XYZ->wkbCode();
@@ -276,7 +280,7 @@ The four dimension offsets follow the corresponding Z, M, and ZM identifier fami
 parser. Big endian is encoded as `0`; little endian is encoded as `1`.
 
 ```php
-use LongitudeOne\Core\Enum\ByteOrderEnum;
+use LongitudeOne\SpatialCore\Enum\ByteOrderEnum;
 
 $byteOrder = ByteOrderEnum::LITTLE_ENDIAN;
 
@@ -290,7 +294,7 @@ caller whether longitude and latitude must be checked against their geographic r
 or persisting a value.
 
 ```php
-use LongitudeOne\Core\Enum\SpatialModelEnum;
+use LongitudeOne\SpatialCore\Enum\SpatialModelEnum;
 
 $model = SpatialModelEnum::GEOGRAPHY;
 
@@ -307,7 +311,7 @@ UTF-8 where possible, and limits the result to 2,048 characters. It does not val
 escape data for HTML, JSON, XML, or SQL.
 
 ```php
-use LongitudeOne\Core\Diagnostic\DiagnosticValueFormatter;
+use LongitudeOne\SpatialCore\Diagnostic\DiagnosticValueFormatter;
 
 $value = "POINT(2.3522 48.8566)\n";
 
@@ -317,7 +321,7 @@ assert('POINT(2.3522 48.8566)\\n' === DiagnosticValueFormatter::format($value));
 Exception factories can use the formatter while retaining their package-specific exception hierarchy:
 
 ```php
-use LongitudeOne\Core\Diagnostic\DiagnosticValueFormatter;
+use LongitudeOne\SpatialCore\Diagnostic\DiagnosticValueFormatter;
 
 final class InvalidValueException extends \InvalidArgumentException implements ExceptionInterface
 {
