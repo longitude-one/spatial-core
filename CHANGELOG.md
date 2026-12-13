@@ -2,11 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
-## Unreleased (2.0.0)
+## 2.0.0 (2026-12-13)
 
-### Breaking changes
+### ⚠ ⚠ BREAKING CHANGES — 2.0.0
 
-* Raise the minimum PHP version from 8.3 to 8.4. Applications running PHP 8.3 can continue to use Spatial Core 1.x.
+* **namespace:** rename namespace to SpatialCore
+* **dependencies:** require PHP 8.4 and update CI tooling
+
+### ♻️ Refactoring — 2.0.0
+
+* **namespace:** rename namespace to SpatialCore ([2c759e0](https://github.com/longitude-one/spatial-core/commit/2c759e00b3d6fb53126e1c3c5299780d34f7e0b5))
+
+### 📚 Documentation — 2.0.0
+
+* restore PHP 8.4 migration audit ([c3b28a3](https://github.com/longitude-one/spatial-core/commit/c3b28a3cee647a34f035194dff04e0e2dc415ec6))
+* update the SpatialCore namespace references ([00ef3f3](https://github.com/longitude-one/spatial-core/commit/00ef3f377c9c78b6221f8ce976ee26753839bde8))
+
+### 🔧 Maintenance — 2.0.0
+
+* **dependencies:** require PHP 8.4 and update CI tooling ([8c60950](https://github.com/longitude-one/spatial-core/commit/8c60950b1e49021d3ad8685108b0ea5645f3822a))
 
 ## 1.4.0 (2026-11-19)
 

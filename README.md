@@ -6,7 +6,7 @@
 [![CI](https://github.com/longitude-one/spatial-core/actions/workflows/ci.yml/badge.svg)](https://github.com/longitude-one/spatial-core/actions/workflows/ci.yml)
 [![Coverage](https://codecov.io/gh/longitude-one/spatial-core/branch/main/graph/badge.svg)](https://codecov.io/gh/longitude-one/spatial-core/tree/main)
 [![Monthly downloads](https://img.shields.io/packagist/dm/longitude-one/spatial-core)](https://packagist.org/packages/longitude-one/spatial-core)
-[![Documentation](https://img.shields.io/badge/docs-v1-blue)](https://www.longitude-one.fr/spatial-core/v1/index.html)
+[![Documentation](https://img.shields.io/badge/docs-v2-blue)](https://www.longitude-one.fr/spatial-core/v2/index.html)
 
 Shared spatial primitives for LongitudeOne PHP libraries.
 The package provides spatial models, geometry types, coordinate and topological dimensions,
@@ -15,7 +15,7 @@ geographic axis conventions, and diagnostic and range-exception helpers.
 ## Installation
 
 ```bash
-composer require longitude-one/spatial-core:^1.4.0
+composer require longitude-one/spatial-core:^2.0.0
 ```
 
 ## Usage
@@ -46,7 +46,7 @@ assert(AxisEnum::LONGITUDE === $latitude->other());
 
 ## Documentation
 
-Read the [official documentation](https://www.longitude-one.fr/spatial-core/v1/index.html).
+Read the [official documentation](https://www.longitude-one.fr/spatial-core/v2/index.html).
 
 ## Support policy
 
