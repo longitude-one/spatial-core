@@ -49,3 +49,6 @@ coverage, checks the coverage threshold, and runs all quality checks.
 Coverage requires PCOV.
 
 Resolve all failures before submitting your changes.
+
+The [PHP 8.4 migration audit](php-84-migration.md) records dependency versions,
+enum decisions and the checks assigned to each PHP version in CI.
