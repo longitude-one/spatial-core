@@ -1,0 +1,13 @@
+# PHPMD configuration, see https://phpmd.org/documentation/creating-a-ruleset.html
+name: 'Longitude One rule set'
+description: 'Longitude One rule set.'
+rules:
+  - ref: rulesets/cleancode.xml
+    exclude:
+      - StaticAccess
+      - ElseExpression
+  - ref: rulesets/codesize.xml
+  - ref: rulesets/controversial.xml
+  - ref: rulesets/design.xml
+  - ref: rulesets/naming.xml
+  - ref: rulesets/unusedcode.xml

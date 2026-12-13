@@ -4,7 +4,8 @@ Thank you for contributing to `longitude-one/spatial-core`.
 
 ## Before committing
 
-Run the following checks from the project root before pushing a commit. A contribution is ready to push only when every command completes successfully and the working tree contains the intended changes.
+Run the following checks from the project root before pushing a commit.
+A contribution is ready to push when every command passes and the working tree contains the intended changes.
 
 ### 1. Install project dependencies
 
@@ -17,7 +18,7 @@ composer install
 Install or update the tools used by the quality checks when they are missing or need to be refreshed:
 
 ```bash
-composer upgrade-tools
+composer update-tools
 ```
 
 ### 2. Validate Composer metadata
@@ -35,40 +36,40 @@ composer test
 When changing executable code, generate the coverage reports as an additional local check:
 
 ```bash
-composer test-coverage
+composer coverage
 ```
 
-### 4. Run the PHP quality tools
+### 4. Run the quality tools
 
 ```bash
 composer quality
 ```
 
-This checks PHP coding style, static analysis, and code-quality rules.
+This checks PHP coding style, static analysis, code-quality rules, and Markdown formatting.
 To apply PHP-CS-Fixer changes automatically, run the following command and then run `composer quality` again:
 
 ```bash
-composer quality-fix
+composer cs-fix
 ```
 
 ### 5. Run Markdown linting
 
-Markdownlint-cli2 requires Node.js. Install it first, then install the linter:
+Markdownlint requires Node.js. Install the project linter:
 
 ```bash
-npm install --global markdownlint-cli2
+npm install --prefix quality --ignore-scripts
 ```
 
 Check all project Markdown files while excluding dependency directories:
 
 ```bash
-composer markdownlint
+composer markdown
 ```
 
 Apply Markdown fixes where they are safe to apply, then run the check again:
 
 ```bash
-markdownlint-cli2 --config quality/markdownlint/.markdownlint-cli2.json --fix
+npm --prefix quality run lint:markdown -- --fix
 ```
 
 ### 6. Review the final change set

@@ -16,33 +16,50 @@
         "ext-mbstring": "*"
     },
     "require-dev": {
-        "phpunit/phpunit": "^12.5.34",
-        "phpunit/phpcov": "^11.0"
+        "ext-dom": "*",
+        "phpunit/phpunit": "^12.5.34"
     },
     "scripts": {
+        "test": "@php vendor/bin/phpunit --no-coverage",
+        "test-local": "@test",
+        "coverage": "@php -d pcov.enabled=1 -d pcov.directory=lib vendor/bin/phpunit --coverage-text=build/coverage/coverage.txt --coverage-clover=build/coverage/clover.xml --coverage-html=build/coverage/html",
+        "coverage-ci": "@php -d pcov.enabled=1 -d pcov.directory=lib vendor/bin/phpunit --coverage-clover=build/coverage/clover.xml",
+        "coverage-check": "@php quality/coverage-check.php build/coverage/clover.xml 0",
+        "cs-check": "quality/php-cs-fixer/vendor/bin/php-cs-fixer fix --config=quality/php-cs-fixer/.php-cs-fixer.php --allow-risky=yes --dry-run --diff",
+        "cs-fix": "quality/php-cs-fixer/vendor/bin/php-cs-fixer fix --config=quality/php-cs-fixer/.php-cs-fixer.php --allow-risky=yes",
+        "phpstan": "quality/php-stan/vendor/bin/phpstan analyse --configuration=quality/php-stan/php-stan.neon lib tests --error-format=table --no-progress --no-interaction --no-ansi --level=9 --memory-limit=256M",
+        "phpmd": [
+            "quality/php-mess-detector/vendor/bin/phpmd analyze lib --format text --ruleset quality/php-mess-detector/ruleset.yml",
+            "quality/php-mess-detector/vendor/bin/phpmd analyze tests --format text --ruleset quality/php-mess-detector/test-ruleset.yml"
+        ],
+        "phpcs": "quality/php-code-sniffer/vendor/bin/phpcs --standard=quality/php-code-sniffer/phpcs.xml -s",
+        "markdown": "npm --prefix quality run lint:markdown",
         "quality": [
-            "quality/php-cs-fixer/vendor/bin/php-cs-fixer fix --config=quality/php-cs-fixer/.php-cs-fixer.php --allow-risky=yes --dry-run",
-            "quality/php-stan/vendor/bin/phpstan analyse --configuration=quality/php-stan/php-stan.neon lib tests --error-format=table --no-progress --no-interaction --no-ansi --level=9 --memory-limit=256M",
-            "quality/php-mess-detector/vendor/bin/phpmd lib text quality/php-mess-detector/ruleset.xml",
-            "quality/php-mess-detector/vendor/bin/phpmd tests text quality/php-mess-detector/test-ruleset.xml",
-            "quality/php-code-sniffer/vendor/bin/phpcs --standard=quality/php-code-sniffer/phpcs.xml -s"
+            "@cs-check",
+            "@phpstan",
+            "@phpmd",
+            "@phpcs",
+            "@markdown"
         ],
-        "quality-fix": "quality/php-cs-fixer/vendor/bin/php-cs-fixer fix --config=quality/php-cs-fixer/.php-cs-fixer.php --allow-risky=yes",
-        "markdownlint": "markdownlint-cli2 --config quality/markdownlint/.markdownlint-cli2.json",
-        "test": "phpunit",
-        "test-coverage": [
-            "phpunit --coverage-php .phpunit.cache/code-coverage/spatial-core.cov",
-            "phpcov merge --clover .phpunit.cache/code-coverage/clover.xml --html .phpunit.cache/code-coverage/html .phpunit.cache/code-coverage/"
+        "update-tools": [
+            "@composer update --working-dir=quality/php-cs-fixer",
+            "@composer update --working-dir=quality/php-stan",
+            "@composer update --working-dir=quality/php-mess-detector",
+            "@composer update --working-dir=quality/php-code-sniffer"
         ],
-        "test-local": [
-            "@test-coverage"
+        "audit-dependencies": [
+            "@composer audit",
+            "@composer audit --working-dir=quality/php-cs-fixer",
+            "@composer audit --working-dir=quality/php-stan",
+            "@composer audit --working-dir=quality/php-mess-detector",
+            "@composer audit --working-dir=quality/php-code-sniffer"
         ],
-        "upgrade-tools": [
-            "composer update",
-            "composer update --working-dir=quality/php-cs-fixer",
-            "composer update --working-dir=quality/php-stan",
-            "composer update --working-dir=quality/php-mess-detector",
-            "composer update --working-dir=quality/php-code-sniffer"
+        "check": [
+            "@composer validate --strict",
+            "@audit-dependencies",
+            "@coverage",
+            "@coverage-check",
+            "@quality"
         ]
     },
     "autoload": {

@@ -37,7 +37,7 @@ jobs:
         with:
           php-version: 8.4
           tools: composer:v2
-          extensions: mbstring, intl
+          extensions: mbstring, intl, dom, pcov
 
       - name: Validate composer.json
         run: composer validate --strict
@@ -56,7 +56,7 @@ jobs:
         run: composer install -vvv
 
       - name: Run PHP test group
-        run: composer run-script test-coverage
+        run: composer coverage-ci
 
       - name: Cache Composer PHP-CS-Fixer packages
         uses: actions/cache@v6
@@ -81,11 +81,8 @@ jobs:
       - name: Install PHP-MESS-DETECTOR
         run: composer install --working-dir=quality/php-mess-detector
 
-      - name: Run PHP-MESS-DETECTOR on lib directory
-        run: ./quality/php-mess-detector/vendor/bin/phpmd lib text quality/php-mess-detector/ruleset.xml
-
-      - name: Run PHP-MESS-DETECTOR on tests directory
-        run: ./quality/php-mess-detector/vendor/bin/phpmd tests text quality/php-mess-detector/test-ruleset.xml
+      - name: Run PHP-MESS-DETECTOR
+        run: composer phpmd
 
       - name: Cache Composer PHP-CS packages
         uses: actions/cache@v6
@@ -118,7 +115,7 @@ jobs:
         uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
-          files: .phpunit.cache/code-coverage/clover.xml
+          files: build/coverage/clover.xml
           slug: longitude-one/spatial-core
 
   compatibility-test:
@@ -138,7 +135,7 @@ jobs:
         with:
           php-version: ${{ matrix.php-version }}
           tools: composer:v2
-          extensions: mbstring, intl
+          extensions: mbstring, intl, dom
 
       - name: Validate composer.json
         run: composer validate --strict

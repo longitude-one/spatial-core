@@ -1,21 +1,31 @@
-# Using the quality tools
+# Quality tools
 
 ## Getting started
 
-Install project dependencies:
+Install project and quality dependencies, then the Markdown linter:
 
 ```bash
-composer upgrade-tools
+composer install
+composer update-tools
+npm install --prefix quality --ignore-scripts
 ```
 
-To run all quality tools, use the `quality` Composer script:
+Run all quality tools:
 
 ```bash
 composer quality
 ```
 
-To run the test suite:
+Run the test suite:
 
 ```bash
 composer test
 ```
+
+Run the full validation, including coverage and dependency audits:
+
+```bash
+composer check
+```
+
+Coverage requires PCOV. Fix PHP coding style with `composer cs-fix`.
