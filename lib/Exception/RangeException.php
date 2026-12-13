@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace LongitudeOne\Core\Exception;
+namespace LongitudeOne\SpatialCore\Exception;
 
-use LongitudeOne\Core\Diagnostic\DiagnosticValueFormatter;
-use LongitudeOne\Core\Enum\AxisEnum;
+use LongitudeOne\SpatialCore\Diagnostic\DiagnosticValueFormatter;
+use LongitudeOne\SpatialCore\Enum\AxisEnum;
 
 /**
  * RangeException.

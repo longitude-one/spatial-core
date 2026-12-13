@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace LongitudeOne\Core\Tests\Unit\Enum;
+namespace LongitudeOne\SpatialCore\Tests\Unit\Enum;
 
-use LongitudeOne\Core\Enum\GeometryTypeEnum;
-use LongitudeOne\Core\Enum\TopologicalDimensionEnum;
+use LongitudeOne\SpatialCore\Enum\GeometryTypeEnum;
+use LongitudeOne\SpatialCore\Enum\TopologicalDimensionEnum;
 use PHPUnit\Framework\TestCase;
 
 /**

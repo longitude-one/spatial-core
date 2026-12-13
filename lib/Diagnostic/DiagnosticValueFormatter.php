@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace LongitudeOne\Core\Diagnostic;
+namespace LongitudeOne\SpatialCore\Diagnostic;
 
 /**
  * Produces safe, single-line representations of untrusted diagnostic values.
