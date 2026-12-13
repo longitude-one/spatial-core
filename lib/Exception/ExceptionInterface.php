@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace LongitudeOne\Core\Exception;
+namespace LongitudeOne\SpatialCore\Exception;
 
 /**
  * Exception interface for library exceptions.
