@@ -22,6 +22,12 @@ All notable changes to this project will be documented in this file. See [commit
 
 * **dependencies:** require PHP 8.4 and update CI tooling ([8c60950](https://github.com/longitude-one/spatial-core/commit/8c60950b1e49021d3ad8685108b0ea5645f3822a))
 
+## 1.4.1 (2026-12-14)
+
+### 📚 Documentation — 1.4.1
+
+* correct the Spatial Core 1.x README ([ac47ac8](https://github.com/longitude-one/spatial-core/commit/ac47ac8cf2d5a136fd89edb5da1c88f4704ee98a)), references [#28](https://github.com/longitude-one/spatial-core/issues/28)
+
 ## 1.4.0 (2026-11-19)
 
 ### ✨ New Features — 1.4.0
