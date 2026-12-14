@@ -143,10 +143,10 @@ assert('PROJECTED' === $kind->value);
 ### `TopologicalDimensionEnum`
 
 `TopologicalDimensionEnum` expresses what a geometry represents independently of its coordinate
-layout: an empty set (`-1`), point (`0`), curve (`1`), or surface (`2`). It is useful when selecting
-operations that apply to routes or areas, regardless of whether their coordinates include altitude or
-measures: an `XYZM` point remains topologically zero-dimensional, while an `XY` curve remains
-one-dimensional.
+layout: an empty set (`-1`), point (`0`), curve (`1`), surface (`2`), or solid (`VOLUME`, `3`).
+It is useful when selecting operations that apply to routes or areas, regardless of whether their
+coordinates include altitude or measures: an `XYZM` point remains topologically zero-dimensional,
+while an `XY` curve remains one-dimensional.
 
 ```php
 use LongitudeOne\SpatialCore\Enum\TopologicalDimensionEnum;
@@ -155,6 +155,7 @@ $dimension = TopologicalDimensionEnum::SURFACE;
 
 assert($dimension->isSurface());
 assert(!$dimension->isCurve());
+assert(TopologicalDimensionEnum::VOLUME->isVolume());
 ```
 
 ### `GeometryTypeEnum`
@@ -322,6 +323,7 @@ Exception factories can use the formatter while retaining their package-specific
 
 ```php
 use LongitudeOne\SpatialCore\Diagnostic\DiagnosticValueFormatter;
+use LongitudeOne\SpatialCore\Exception\ExceptionInterface;
 
 final class InvalidValueException extends \InvalidArgumentException implements ExceptionInterface
 {
