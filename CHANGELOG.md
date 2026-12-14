@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## 2.0.1 (2026-12-14)
+
+### 📚 Documentation — 2.0.1
+
+* **changelog:** record the 1.4.1 release ([c3fa11d](https://github.com/longitude-one/spatial-core/commit/c3fa11d6f11455f288b24eb1e4a8f59079f1e2c2))
+* correct the Spatial Core 2.x README ([3decccf](https://github.com/longitude-one/spatial-core/commit/3decccffaaa5faa442f6ea6f7d3353421293f6b4))
+
 ## 2.0.0 (2026-12-13)
 
 ### ⚠ ⚠ BREAKING CHANGES — 2.0.0

@@ -15,7 +15,7 @@ geographic axis conventions, and diagnostic and range-exception helpers.
 ## Installation
 
 ```bash
-composer require longitude-one/spatial-core:^2.0.0
+composer require longitude-one/spatial-core:^2.0.1
 ```
 
 ## Usage
