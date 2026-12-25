@@ -26,18 +26,13 @@ use PHPUnit\Framework\TestCase;
 final class ByteOrderEnumTest extends TestCase
 {
     /**
-     * A big-endian WKB value starts with the marker zero.
+     * Preserve the public backing values and declaration order.
      */
-    public function testBigEndianMarker(): void
+    public function testBackingValues(): void
     {
-        self::assertSame(0, ByteOrderEnum::BIG_ENDIAN->value);
-    }
-
-    /**
-     * A little-endian WKB value starts with the marker one.
-     */
-    public function testLittleEndianMarker(): void
-    {
-        self::assertSame(1, ByteOrderEnum::LITTLE_ENDIAN->value);
+        self::assertSame([['BIG_ENDIAN', 0], ['LITTLE_ENDIAN', 1]], array_map(
+            static fn (ByteOrderEnum $case): array => [$case->name, $case->value],
+            ByteOrderEnum::cases(),
+        ));
     }
 }

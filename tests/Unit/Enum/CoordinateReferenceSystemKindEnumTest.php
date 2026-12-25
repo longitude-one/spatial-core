@@ -26,26 +26,13 @@ use PHPUnit\Framework\TestCase;
 final class CoordinateReferenceSystemKindEnumTest extends TestCase
 {
     /**
-     * An Earth-centred model uses a geocentric coordinate reference system.
+     * Preserve the public backing values and declaration order.
      */
-    public function testGeocentricCoordinateReferenceSystem(): void
+    public function testBackingValues(): void
     {
-        self::assertSame('GEOCENTRIC', CoordinateReferenceSystemKindEnum::GEOCENTRIC->value);
-    }
-
-    /**
-     * A latitude-longitude map uses a geographic coordinate reference system.
-     */
-    public function testGeographicCoordinateReferenceSystem(): void
-    {
-        self::assertSame('GEOGRAPHIC', CoordinateReferenceSystemKindEnum::GEOGRAPHIC->value);
-    }
-
-    /**
-     * A local map in metres uses a projected coordinate reference system.
-     */
-    public function testProjectedCoordinateReferenceSystem(): void
-    {
-        self::assertSame('PROJECTED', CoordinateReferenceSystemKindEnum::PROJECTED->value);
+        self::assertSame([['GEOCENTRIC', 'GEOCENTRIC'], ['GEOGRAPHIC', 'GEOGRAPHIC'], ['PROJECTED', 'PROJECTED']], array_map(
+            static fn (CoordinateReferenceSystemKindEnum $case): array => [$case->name, $case->value],
+            CoordinateReferenceSystemKindEnum::cases(),
+        ));
     }
 }
