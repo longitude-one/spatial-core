@@ -26,18 +26,13 @@ use PHPUnit\Framework\TestCase;
 final class UnitTypeEnumTest extends TestCase
 {
     /**
-     * A longitude expressed in degrees uses an angular unit.
+     * Preserve the public backing values and declaration order.
      */
-    public function testAngularUnit(): void
+    public function testBackingValues(): void
     {
-        self::assertSame('ANGULAR', UnitTypeEnum::ANGULAR->value);
-    }
-
-    /**
-     * A projected distance expressed in metres uses a linear unit.
-     */
-    public function testLinearUnit(): void
-    {
-        self::assertSame('LINEAR', UnitTypeEnum::LINEAR->value);
+        self::assertSame([['ANGULAR', 'ANGULAR'], ['LINEAR', 'LINEAR']], array_map(
+            static fn (UnitTypeEnum $case): array => [$case->name, $case->value],
+            UnitTypeEnum::cases(),
+        ));
     }
 }
