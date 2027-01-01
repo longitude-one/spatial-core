@@ -51,7 +51,9 @@ Read the [official documentation](https://www.longitude-one.fr/spatial-core/v2/i
 ## Support policy
 
 Spatial Core 2.0 requires PHP 8.4 or later in the PHP 8 series and the `mbstring` extension.
-Use Spatial Core 1.x if your application still runs on PHP 8.3.
+Use 2.x for new applications. Active support runs through 31 December 2027 and security fixes through 31 December 2028.
+Applications on PHP 8.3 can use 1.x, which receives security fixes only through 31 December 2027.
+The next major, 3.x, is forecast for 2028.
 The public API includes the enums documented below,
 `DiagnosticValueFormatter`, `ExceptionInterface`, and `RangeException`.
 
